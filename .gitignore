@@ -1,0 +1,9 @@
+.idea/
+*.iml
+.gradle/
+.kotlin/
+build/
+local.properties
+captures/
+
+Les 10.*/Brul-app-icoon/BrulIconTest/

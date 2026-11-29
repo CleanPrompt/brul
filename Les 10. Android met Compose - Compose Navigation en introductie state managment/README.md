@@ -1,7 +1,11 @@
 # Les 10
 
-Unit 3 pathway 1 (More Kotlin fundamentals): practice classes and collections in `Unit3-Kotlin`, quiz gehaald.
+Huiswerk unit 3 van Android Basics with Compose.
 
-Unit 3 pathway 2 (Build a scrollable list): `Affirmations` (lijst + app icon) en `Courses` (grid), quiz gehaald.
+- `Unit3-Kotlin` - practice classes and collections (pathway 1), quiz gehaald
+- `Affirmations` - lijst met plaatjes die scrollt + nieuw app icoon
+- `Courses` - grid met 2 kolommen (practice pathway 2), quiz gehaald
+- `Woof` - material theming, kleuren/vormen/fonts en top bar
+- `Brul-app-icoon` - icoon voor ons Brul project, gemaakt van het leeuwen logo
 
-Extra: `Brul-app-icoon` is een adaptive app icon voor ons Brul-project, gemaakt van het leeuwenlogo.
+Nog doen: animatie in woof, superheroes en de 30 days app.

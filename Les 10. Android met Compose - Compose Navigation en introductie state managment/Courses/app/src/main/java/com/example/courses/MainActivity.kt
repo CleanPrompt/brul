@@ -53,7 +53,6 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun TopicGrid(modifier: Modifier = Modifier) {
-    // 2 kolommen, 8dp ruimte tussen de kaartjes
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.padding_small)),

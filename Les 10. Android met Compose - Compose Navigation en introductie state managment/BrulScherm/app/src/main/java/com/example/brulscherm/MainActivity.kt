@@ -9,6 +9,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -51,35 +52,48 @@ fun BrulScherm() {
     Scaffold(
         topBar = { BrulTopBar() }
     ) { binnenPadding ->
-        // alles onder elkaar
-        Column(
+        // box = dingen op elkaar, de leeuw achteraan en de rest eroverheen
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(binnenPadding)
-                .padding(16.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            // de leeuw in een zwart rondje
+            // halve leeuw rechtsonder in de hoek, alleen voor de sier dus geen beschrijving
             Image(
-                painter = painterResource(R.drawable.brul_leeuw),
-                contentDescription = "Brul leeuw",
+                painter = painterResource(R.drawable.brul_achtergrond),
+                contentDescription = null,
+                modifier = Modifier.align(Alignment.BottomEnd)
+            )
+
+            // alles onder elkaar
+            Column(
                 modifier = Modifier
-                    .size(150.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary)
-            )
+                    .fillMaxSize()
+                    .padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                // de leeuw in een zwart rondje
+                Image(
+                    painter = painterResource(R.drawable.brul_leeuw),
+                    contentDescription = "Brul leeuw",
+                    modifier = Modifier
+                        .size(150.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.primary)
+                )
 
-            Text(
-                text = "Welkom bij Brul",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold
-            )
+                Text(
+                    text = "Welkom bij Brul",
+                    style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold
+                )
 
-            // 3 keer hetzelfde blok, met andere tekst
-            BrulBlok(titel = "Melden", tekst = "Kapotte lantaarnpaal of pekkige zwerver die met z'n klauwtjes in de prullenbak hangt? Maak een melding met een foto.")
-            BrulBlok(titel = "Stemmen", tekst = "Stem op meldingen van anderen.")
-            BrulBlok(titel = "Volgen", tekst = "Zie wat er met jouw melding gebeurt.")
+                // 3 keer hetzelfde blok, met andere tekst
+                BrulBlok(titel = "Melden", tekst = "Kapotte lantaarnpaal of pekkige zwerver die met z'n klauwtjes in de prullenbak hangt? Maak een melding met een foto.")
+                BrulBlok(titel = "Stemmen", tekst = "Stem op meldingen van anderen.")
+                BrulBlok(titel = "Volgen", tekst = "Zie wat er met jouw melding gebeurt.")
+            }
         }
     }
 }
